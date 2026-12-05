@@ -2,22 +2,25 @@
 <html lang="en">
 <head>
 <meta charset="UTF-8">
-<title>BrAiN-GEN 4.0</title>
+<title>BrAiN-GEN 4.1</title>
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <style>
-html,body{margin:0;padding:0;height:100%;width:100%;background:linear-gradient(135deg,#1e1e2f,#3a3a5a);font-family:'Segoe UI',Tahoma,Geneva,Verdana,sans-serif;color:#fff;display:flex;justify-content:center;align-items:center}
-#container{background:rgba(0,0,0,0.85);border-radius:20px;padding:24px 20px;box-shadow:0 10px 30px rgba(0,0,0,0.5);display:flex;flex-direction:column;align-items:center;text-align:center;width:90vw;max-width:440px;min-height:80vh;box-sizing:border-box}
-h1{margin:0 0 2px;font-size:1.8em;letter-spacing:2px}
-.subtitle{color:#aaa;font-size:0.85em;margin-bottom:18px}
+html{height:100%;background:#1e1e2f}
+body{margin:0;padding:16px;box-sizing:border-box;min-height:100%;width:100%;background:linear-gradient(135deg,#1e1e2f,#3a3a5a);font-family:'Segoe UI',Tahoma,Geneva,Verdana,sans-serif;color:#fff;display:flex}
+#container{margin:auto;position:relative;background:rgba(0,0,0,0.85);border-radius:20px;padding:16px 16px 12px;box-shadow:0 10px 30px rgba(0,0,0,0.5);display:flex;flex-direction:column;align-items:center;text-align:center;width:90vw;max-width:440px;box-sizing:border-box}
+h1{margin:0 0 2px;font-size:1.6em;letter-spacing:2px}
+.subtitle{color:#aaa;font-size:0.82em;margin-bottom:12px}
 
-.field-group{width:88%;margin-bottom:10px;text-align:left}
+#lang-switch{position:absolute;top:14px;right:16px;font-size:0.72em;letter-spacing:1px}
+#lang-switch button{background:none;border:none;color:#667;cursor:pointer;padding:2px 5px;font-size:1em;font-weight:bold;font-family:inherit}
+#lang-switch button.active{color:#ff6a00}
+#lang-switch button:hover{color:#aaa}
+
+.field-group{width:92%;margin-bottom:8px;text-align:left}
 .field-group label{font-size:0.78em;color:#aaa;display:block;margin-bottom:3px;padding-left:2px}
 .field-group input,.field-group select{width:100%;border-radius:10px;padding:10px 12px;font-size:0.95em;box-sizing:border-box;background:#1a1a2e;border:2px solid #444;color:#fff;outline:none;transition:border 0.2s}
 .field-group input:focus,.field-group select:focus{border-color:#ff6a00}
 .field-group input::placeholder{color:#555}
-.row{display:flex;gap:10px;width:88%}
-.row .field-group{width:50%;margin-bottom:10px}
-.row .field-group.full{width:100%}
 
 .toggle-row{display:flex;align-items:center;gap:10px;padding:2px 2px 8px}
 .toggle-row span{font-size:0.82em;color:#aaa}
@@ -30,17 +33,31 @@ h1{margin:0 0 2px;font-size:1.8em;letter-spacing:2px}
 #inputKey:disabled{opacity:0.35}
 #inputKey.masked{-webkit-text-security:disc;text-security:disc}
 #key-warning{display:none;width:100%;font-size:0.76em;color:#ffcc00;margin:4px 0 0;line-height:1.4em}
+#remember-status{display:none;width:100%;font-size:0.76em;color:#ffcc00;margin:2px 0 0;line-height:1.4em}
 #legacy-note{display:none;width:100%;background:rgba(255,60,60,0.15);border:1px solid #ff4444;border-radius:10px;padding:8px 11px;font-size:0.76em;color:#ff9999;margin-top:8px;line-height:1.5em;box-sizing:border-box}
 #legacy-note strong{color:#ff4444}
-#secLVL2-field{display:none}
-#remember-status{display:none;width:100%;font-size:0.76em;color:#ffcc00;margin:2px 0 0;line-height:1.4em}
+#cnt-group,#secLVL2-field{display:none}
 
-button.main-btn{width:88%;background:linear-gradient(45deg,#ff6a00,#ee0979);border:none;border-radius:12px;padding:12px;font-size:1em;color:#ffa;cursor:pointer;margin-top:6px;transition:0.3s;font-weight:bold;letter-spacing:1px}
+details#settings{margin-bottom:10px}
+details#settings summary{list-style:none;cursor:pointer;display:flex;align-items:center;gap:10px;background:#1a1a2e;border:2px solid #444;border-radius:10px;padding:10px 12px;font-size:0.85em;color:#aaa;transition:border 0.2s;user-select:none}
+details#settings summary::-webkit-details-marker{display:none}
+details#settings summary:hover{border-color:#ff6a00}
+details#settings summary::after{content:"▸";color:#ff6a00;transition:transform 0.2s}
+details#settings[open] summary::after{transform:rotate(90deg)}
+#settings-sum::before{content:"● ";font-size:0.8em}
+#settings-sum.status-default{color:#ff5c5c}
+#settings-sum.status-custom{color:#4cd37b}
+#settings-sum{margin-left:auto;color:#fff;font-weight:bold;font-size:0.95em;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:62%}
+.settings-body{padding-top:12px}
+.settings-body .field-group{width:100%}
+.settings-body #key-block{border-bottom:1px solid #2e2e46;padding-bottom:6px;margin-bottom:14px}
+
+button.main-btn{width:92%;background:linear-gradient(45deg,#ff6a00,#ee0979);border:none;border-radius:12px;padding:12px;font-size:1em;color:#ffa;cursor:pointer;margin:2px 0 12px;transition:0.3s;font-weight:bold;letter-spacing:1px}
 button.main-btn:hover{transform:scale(1.04);box-shadow:0 5px 15px rgba(0,0,0,0.4)}
 
 #spinner{display:none;margin-top:12px;font-size:0.88em;color:#ffcc00}
 
-#output{display:none;margin-top:14px;background:rgba(255,255,255,0.08);padding:14px;border-radius:12px;word-wrap:break-word;font-size:0.92em;width:88%;box-sizing:border-box;text-align:left;line-height:1.9em}
+#output{display:none;margin-top:12px;background:rgba(255,255,255,0.08);padding:14px;border-radius:12px;word-wrap:break-word;font-size:0.92em;width:92%;box-sizing:border-box;text-align:left;line-height:1.9em}
 #output .label{color:#aaa;font-size:0.78em;display:block}
 #output .value{color:#fff;font-weight:bold}
 #output .warning{color:#ffcc00;font-size:0.85em}
@@ -48,95 +65,105 @@ button.main-btn:hover{transform:scale(1.04);box-shadow:0 5px 15px rgba(0,0,0,0.4
 #copy-btn{width:100%;background:#ffcc00;color:#222;border:none;border-radius:12px;padding:10px 20px;cursor:pointer;margin-top:10px;font-size:0.95em;font-weight:bold;transition:0.3s;word-break:break-all}
 #copy-btn:hover{background:#ffdb4d;transform:scale(1.04)}
 
-footer{margin-top:auto;padding-top:16px;color:#555;font-size:0.72em;line-height:1.8em;text-align:center}
+footer{margin-top:10px;padding-top:8px;color:#555;font-size:0.72em;line-height:1.8em;text-align:center}
 footer a{color:#667;text-decoration:none;transition:color 0.2s}
 footer a:hover{color:#aaa}
 </style>
 </head>
 <body>
 <div id="container">
-  <h1>BrAiN-GEN</h1>
-  <div class="subtitle">v4.0 · Deterministic Password Generator</div>
+  <div id="lang-switch"><button id="lang-en" type="button" onclick="setLang('en')">EN</button>|<button id="lang-de" type="button" onclick="setLang('de')">DE</button></div>
 
-  <div id="form-area" style="width:100%;display:flex;flex-direction:column;align-items:center">
+  <h1>BrAiN-GEN</h1>
+  <div class="subtitle" data-i18n="subtitle"></div>
+
+  <div id="form-top" class="form-part" style="width:100%;display:flex;flex-direction:column;align-items:center">
     <div class="field-group">
-      <label>Input (e.g. github.com) *</label>
-      <input id="inputData" placeholder="github.com" autocomplete="off" spellcheck="false" data-lpignore="true" data-1p-ignore="true" data-bwignore="true" data-form-type="other">
+      <label data-i18n="input"></label>
+      <input id="inputData" placeholder="myWifiRouter" autocomplete="off" spellcheck="false" data-lpignore="true" data-1p-ignore="true" data-bwignore="true" data-form-type="other">
     </div>
 
-    <div class="field-group">
+    <div id="key-slot-main" style="width:100%;display:flex;flex-direction:column;align-items:center">
+    <div class="field-group" id="key-block">
       <div class="toggle-row" id="key-toggle-row">
         <label class="switch">
           <input type="checkbox" id="useKeyToggle" checked>
           <span class="slider"></span>
         </label>
-        <span>Use PrivateKey <span style="color:#666">(off = shareable password)</span></span>
+        <span data-i18n="usekey"></span>
       </div>
-      <label id="key-label">PrivateKey *</label>
-      <input id="inputKey" class="masked" placeholder="your master secret" type="text" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" data-lpignore="true" data-1p-ignore="true" data-bwignore="true" data-form-type="other">
-      <div id="key-warning">⚠ No key: anyone who knows the input (and counter) can compute this password. Fine for sharing, not for private accounts.</div>
+      <label data-i18n="key"></label>
+      <input id="inputKey" class="masked" type="text" data-i18n-ph="key_ph" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" data-lpignore="true" data-1p-ignore="true" data-bwignore="true" data-form-type="other">
+      <div id="key-warning" data-i18n="key_warn"></div>
       <div class="toggle-row" id="remember-row" style="padding-top:8px">
         <label class="switch">
           <input type="checkbox" id="rememberKeyToggle">
           <span class="slider"></span>
         </label>
-        <span>Remember PrivateKey <span style="color:#666">(encrypted, this browser only)</span></span>
+        <span data-i18n="remember"></span>
       </div>
       <div id="remember-status"></div>
     </div>
-
-    <div class="row">
-      <div class="field-group" id="len-group">
-        <label>Password Length</label>
-        <input id="inputLen" value="20" type="number" min="8" max="64" autocomplete="off" data-lpignore="true" data-1p-ignore="true" data-bwignore="true" data-form-type="other">
-      </div>
-      <div class="field-group" id="cnt-group">
-        <label>Counter <span style="color:#666;font-size:0.85em">(rotate)</span></label>
-        <input id="inputCnt" value="1" type="number" min="1" max="9999" autocomplete="off" data-lpignore="true" data-1p-ignore="true" data-bwignore="true" data-form-type="other">
-      </div>
     </div>
 
-    <div class="field-group">
-      <label>Special Characters <span style="color:#666;font-size:0.85em" id="sz-hint">(empty = letters + digits only)</span></label>
-      <input id="inputSZ" value="!@#$%&*-_+=" autocomplete="off" spellcheck="false" data-lpignore="true" data-1p-ignore="true" data-bwignore="true" data-form-type="other">
-    </div>
-
-    <div class="field-group" id="secLVL2-field">
-      <div class="toggle-row">
-        <label class="switch">
-          <input type="checkbox" id="secLVL2Toggle">
-          <span class="slider"></span>
-        </label>
-        <span>SecLVL2 – hash the PrivateKey (v2.x option)</span>
-      </div>
-    </div>
-
-    <div class="field-group">
-      <label>Algorithm</label>
-      <select id="selVersion">
-        <option value="v4" selected>v4.0 – PBKDF2 600k (current)</option>
-        <option value="v3">v3.2 – PBKDF2 310k (legacy)</option>
-        <option value="v2">v2.x – MD5 chain (legacy)</option>
-      </select>
-      <div id="legacy-note">
-        <strong>⚠ Compatibility mode</strong> – reproduces passwords from older BrAiN-GEN versions exactly.<br>
-        Use v4.0 for anything new.
-      </div>
-    </div>
   </div>
 
-  <button class="main-btn" id="mainBtn" onclick="BrAiN_GEN()">Generate</button>
-  <div id="spinner">⏳ Deriving key…</div>
+  <button class="main-btn" id="mainBtn" onclick="BrAiN_GEN()" data-i18n="generate"></button>
+  <div id="spinner" data-i18n="spinner"></div>
   <div id="output"></div>
 
+  <div id="form-rest" class="form-part" style="width:100%;display:flex;flex-direction:column;align-items:center">
+    <div class="field-group">
+      <label data-i18n="alg"></label>
+      <select id="selVersion">
+        <option value="v4" data-i18n="alg_v4" selected></option>
+        <option value="v3" data-i18n="alg_v3"></option>
+        <option value="v2" data-i18n="alg_v2"></option>
+      </select>
+      <div id="legacy-note" data-i18n="legacy"></div>
+    </div>
+
+    <details id="settings" class="field-group">
+      <summary><span data-i18n="settings"></span><span id="settings-sum"></span></summary>
+      <div class="settings-body">
+        <div id="key-slot-settings" style="width:100%"></div>
+        <div class="field-group">
+          <label data-i18n="length"></label>
+          <input id="inputLen" value="20" type="number" min="4" max="64" autocomplete="off" data-lpignore="true" data-1p-ignore="true" data-bwignore="true" data-form-type="other">
+        </div>
+
+        <div class="field-group">
+          <label data-i18n="sz"></label>
+          <input id="inputSZ" value="!@#$%&*-_+=" autocomplete="off" spellcheck="false" data-lpignore="true" data-1p-ignore="true" data-bwignore="true" data-form-type="other">
+        </div>
+
+        <div class="field-group" id="cnt-group">
+          <label data-i18n="counter"></label>
+          <input id="inputCnt" value="1" type="number" min="1" max="9999" autocomplete="off" data-lpignore="true" data-1p-ignore="true" data-bwignore="true" data-form-type="other">
+        </div>
+
+        <div class="field-group" id="secLVL2-field">
+          <div class="toggle-row" style="padding-bottom:0">
+            <label class="switch">
+              <input type="checkbox" id="secLVL2Toggle">
+              <span class="slider"></span>
+            </label>
+            <span data-i18n="l2"></span>
+          </div>
+        </div>
+      </div>
+    </details>
+  </div>
+
   <footer>
-    <span id="footer-hash">PBKDF2-SHA256 · 600.000 Iterations · HMAC-SHA256 expand</span><br>
-    Version 4.0 · 2026 · (c) BrAiNee<br>
+    <span id="footer-hash"></span><br>
+    Version 4.1 · 2026 · (c) BrAiNee<br>
     <a href="https://github.com/BrAiNeeBug/BrAiN-GEN" target="_blank">github.com/BrAiNeeBug/BrAiN-GEN</a>
   </footer>
 </div>
 
 <script>
+
 // ── Legacy primitives (v2.x / v3.2, kept byte-identical for compatibility) ──
 function MD5(string) {
   function RotateLeft(lValue,iShiftBits){return(lValue<<iShiftBits)|(lValue>>>(32-iShiftBits));}
@@ -315,14 +342,109 @@ async function forgetKey() {
 
 // ── UI ───────────────────────────────────────────────────
 let strPw = "";
+let lang = "en";
 
+const I18N = {
+  en: {
+    subtitle: "v4.1 · Deterministic Password Generator",
+    input: "What is the password for? (e.g. myWifiRouter)",
+    usekey: 'Use PrivateKey <span style="color:#666">(off = shareable password)</span>',
+    key: "PrivateKey",
+    key_ph: "your master secret",
+    key_warn: "⚠ No key: anyone who knows the input can calculate this password. Fine for sharing, not for private accounts.",
+    remember: 'Remember PrivateKey <span style="color:#666">(encrypted, this browser only)</span>',
+    remember_fail: "⚠ Browser storage not available here – key can't be remembered.",
+    length: "Password Length",
+    sz: 'Special Characters <span style="color:#666;font-size:0.85em">(empty = none)</span>',
+    settings: "Settings",
+    st_default: "Default settings – nothing customized",
+    st_custom: "Customized settings",
+    alg: "Algorithm",
+    alg_v4: "v4 – PBKDF2 600k (current)",
+    alg_v3: "v3.2 – PBKDF2 310k (legacy)",
+    alg_v2: "v2.x – MD5 chain (legacy)",
+    legacy: "<strong>⚠ Compatibility mode</strong> – reproduces passwords from older BrAiN-GEN versions exactly.<br>Use v4 for anything new.",
+    counter: 'Counter <span style="color:#666;font-size:0.85em">(raise it for a new password)</span>',
+    l2: "SecLVL2 – hash the PrivateKey first",
+    generate: "Generate",
+    reset: "↺ Reset",
+    spinner: "⏳ Deriving key…",
+    copy: "Copy Password",
+    o_input: "For", o_len: "Password Length", o_sz: "Special Characters", o_alg: "Algorithm",
+    o_key: "PrivateKey", o_cnt: "Counter", o_alpha: "Alphabet",
+    o_alpha_val: (n, b) => `${n} symbols · ~${b} bit`,
+    o_key_used: "used – remember it", o_key_none: "none – shareable password", o_none: "none",
+    out_v4: "v4 · PBKDF2-SHA256 (600k)",
+    out_v3: "⚠ v3.2 · PBKDF2-SHA256 (310k) – legacy",
+    out_v2: "⚠ v2.x · MD5 → SHA-256 → MD5 – legacy",
+    footer_v4: "PBKDF2-SHA256 · 600,000 iterations · HMAC-SHA256 expand",
+    footer_v3: "Legacy v3.2: PBKDF2-SHA256 · 310,000 iterations",
+    footer_v2: "Legacy v2.x: MD5 → SHA-256 → MD5",
+    err_input: "[BrAiN-GEN 4.1]\nPlease enter what the password is for (e.g. myWifiRouter).",
+    err_key: "[BrAiN-GEN 4.1]\nError: PrivateKey missing!\nSwitch it off for a shareable password."
+  },
+  de: {
+    subtitle: "v4.1 · Deterministischer Passwort-Generator",
+    input: "Wofür ist das Passwort? (z. B. myWifiRouter)",
+    usekey: 'PrivateKey verwenden <span style="color:#666">(aus = teilbares Passwort)</span>',
+    key: "PrivateKey",
+    key_ph: "dein geheimer Schlüssel",
+    key_warn: "⚠ Kein Key: Jeder, der die Eingabe kennt, kann dieses Passwort berechnen. Gut zum Teilen, nicht für private Konten.",
+    remember: 'PrivateKey merken <span style="color:#666">(verschlüsselt, nur in diesem Browser)</span>',
+    remember_fail: "⚠ Browser-Speicher nicht verfügbar – der Key kann nicht gemerkt werden.",
+    length: "Passwortlänge",
+    sz: 'Sonderzeichen <span style="color:#666;font-size:0.85em">(leer = keine)</span>',
+    settings: "Einstellungen",
+    st_default: "Standard-Einstellungen – nichts angepasst",
+    st_custom: "Angepasste Einstellungen",
+    alg: "Algorithmus",
+    alg_v4: "v4 – PBKDF2 600k (aktuell)",
+    alg_v3: "v3.2 – PBKDF2 310k (alt)",
+    alg_v2: "v2.x – MD5-Kette (alt)",
+    legacy: "<strong>⚠ Kompatibilitätsmodus</strong> – erzeugt exakt die Passwörter älterer BrAiN-GEN-Versionen.<br>Für alles Neue bitte v4 nutzen.",
+    counter: 'Zähler <span style="color:#666;font-size:0.85em">(erhöhen für ein neues Passwort)</span>',
+    l2: "SecLVL2 – PrivateKey vorher hashen",
+    generate: "Generieren",
+    reset: "↺ Zurücksetzen",
+    spinner: "⏳ Schlüssel wird berechnet…",
+    copy: "Passwort kopieren",
+    o_input: "Wofür", o_len: "Passwortlänge", o_sz: "Sonderzeichen", o_alg: "Algorithmus",
+    o_key: "PrivateKey", o_cnt: "Zähler", o_alpha: "Zeichenvorrat",
+    o_alpha_val: (n, b) => `${n} Zeichen · ~${b} Bit`,
+    o_key_used: "verwendet – gut merken", o_key_none: "keiner – teilbares Passwort", o_none: "keine",
+    out_v4: "v4 · PBKDF2-SHA256 (600k)",
+    out_v3: "⚠ v3.2 · PBKDF2-SHA256 (310k) – alt",
+    out_v2: "⚠ v2.x · MD5 → SHA-256 → MD5 – alt",
+    footer_v4: "PBKDF2-SHA256 · 600.000 Iterationen · HMAC-SHA256 Expand",
+    footer_v3: "Alt v3.2: PBKDF2-SHA256 · 310.000 Iterationen",
+    footer_v2: "Alt v2.x: MD5 → SHA-256 → MD5",
+    err_input: "[BrAiN-GEN 4.1]\nBitte angeben, wofür das Passwort ist (z. B. myWifiRouter).",
+    err_key: "[BrAiN-GEN 4.1]\nFehler: PrivateKey fehlt!\nSchalte ihn aus für ein teilbares Passwort."
+  }
+};
+const t = k => I18N[lang][k];
+
+function applyI18n() {
+  document.documentElement.lang = lang;
+  document.querySelectorAll("[data-i18n]").forEach(el => { el.innerHTML = t(el.getAttribute("data-i18n")); });
+  document.querySelectorAll("[data-i18n-ph]").forEach(el => { el.placeholder = t(el.getAttribute("data-i18n-ph")); });
+  document.getElementById("lang-en").className = lang === "en" ? "active" : "";
+  document.getElementById("lang-de").className = lang === "de" ? "active" : "";
+  document.getElementById("footer-hash").textContent = t("footer_" + currentVersion());
+  updateSettingsSummary();
+}
+
+function setLang(l) {
+  lang = l;
+  lsSet("brainLang", l);
+  applyI18n();
+}
+
+// storage keys + defaults (special chars and length are shared by all algorithms, same keys as v3.2)
 const VERSION_INFO = {
-  v4: { label: "v4.0 · PBKDF2-SHA256 (600k)", footer: "PBKDF2-SHA256 · 600.000 Iterations · HMAC-SHA256 expand",
-        szKey: "brainSZ", lenKey: "brainLen", szDef: "!@#$%&*-_+=", lenDef: "20" },
-  v3: { label: "<span class='warning'>⚠ v3.2 · PBKDF2-SHA256 (310k) legacy</span>", footer: "Legacy v3.2: PBKDF2-SHA256 · 310.000 Iterations",
-        szKey: "brainSZ", lenKey: "brainLen", szDef: "1!", lenDef: "16" },
-  v2: { label: "<span class='warning'>⚠ v2.x · MD5 → SHA-256 → MD5 legacy</span>", footer: "Legacy v2.x: MD5 → SHA-256 → MD5",
-        szKey: "brainSZ", lenKey: "brainLen", szDef: "1!", lenDef: "16" }
+  v4: { szKey: "brainSZ", lenKey: "brainLen", szDef: "!@#$%&*-_+=", lenDef: "20" },
+  v3: { szKey: "brainSZ", lenKey: "brainLen", szDef: "1!", lenDef: "16" },
+  v2: { szKey: "brainSZ", lenKey: "brainLen", szDef: "1!", lenDef: "16" }
 };
 
 function currentVersion() { return document.getElementById("selVersion").value; }
@@ -354,36 +476,65 @@ function setRememberStatus(msg) {
   el.style.display = msg ? "block" : "none";
 }
 
+// Remembered key -> the key controls move into the Settings panel; otherwise they stay on the main page
+function placeKeyBlock(openSettings) {
+  const block = document.getElementById("key-block");
+  const inSettings = document.getElementById("rememberKeyToggle").checked &&
+                     document.getElementById("inputKey").value !== "";
+  const slot = document.getElementById(inSettings ? "key-slot-settings" : "key-slot-main");
+  if (block.parentElement !== slot) slot.appendChild(block);
+  if (inSettings && openSettings) document.getElementById("settings").open = true;
+  updateSettingsSummary();
+}
+
+// One-line overview of the collapsed settings (length · special characters · counter / SecLVL2)
+function updateSettingsSummary() {
+  const v = currentVersion();
+  const parts = [
+    document.getElementById("inputLen").value || "–",
+    document.getElementById("inputSZ").value || "–"
+  ];
+  if (v === "v4") parts.push("#" + (document.getElementById("inputCnt").value || "1"));
+  // key controls live inside the panel -> show the key state on the closed bar
+  if (document.getElementById("key-block").parentElement.id === "key-slot-settings") {
+    parts.unshift(document.getElementById("useKeyToggle").checked ? "🔑" : "🔓");
+  }
+  if (v === "v2" && document.getElementById("secLVL2Toggle").checked) parts.push("SecLVL2");
+  const sum = document.getElementById("settings-sum");
+  sum.textContent = parts.join(" · ");
+
+  // red = still on the defaults of this algorithm, green = something was customized
+  const info = VERSION_INFO[v];
+  const isDefault =
+    document.getElementById("inputLen").value === info.lenDef &&
+    document.getElementById("inputSZ").value  === info.szDef &&
+    (v !== "v4" || (document.getElementById("inputCnt").value || "1") === "1") &&
+    !(v === "v2" && document.getElementById("secLVL2Toggle").checked);
+  sum.className = isDefault ? "status-default" : "status-custom";
+  sum.title = t(isDefault ? "st_default" : "st_custom");
+}
+
+// Everything looks the same in all algorithms; only the options below the algorithm select differ
 function applyVersion() {
   const v = currentVersion();
   const info = VERSION_INFO[v];
   const isV4 = v === "v4";
   const useKey = document.getElementById("useKeyToggle").checked;
 
-  document.getElementById("key-toggle-row").style.display = "flex";
   document.getElementById("cnt-group").style.display      = isV4 ? "block" : "none";
-  document.getElementById("len-group").className          = "field-group" + (isV4 ? "" : " full");
   document.getElementById("secLVL2-field").style.display  = v === "v2" ? "block" : "none";
   document.getElementById("legacy-note").style.display    = isV4 ? "none" : "block";
-  document.getElementById("footer-hash").textContent      = info.footer;
-  document.getElementById("sz-hint").textContent          = isV4 ? "(empty = letters + digits only)" : "(old format: split around the hash)";
-  document.getElementById("key-label").innerHTML = isV4
-    ? 'PrivateKey *'
-    : 'PrivateKey <span style="color:#666;font-size:0.85em">(optional)</span>';
-  document.getElementById("inputKey").placeholder = isV4 ? "your master secret" : "(optional)";
-  document.getElementById("inputKey").disabled    = !useKey;
-  document.getElementById("key-warning").textContent = isV4
-    ? "⚠ No key: anyone who knows the input (and counter) can compute this password. Fine for sharing, not for private accounts."
-    : "⚠ No key: anyone who knows the input can compute this password. Fine for sharing, not for private accounts.";
-  document.getElementById("key-warning").style.display = !useKey ? "block" : "none";
-  document.getElementById("remember-row").style.display = !useKey ? "none" : "flex";
+  document.getElementById("footer-hash").textContent      = t("footer_" + v);
+  document.getElementById("inputKey").disabled            = !useKey;
+  document.getElementById("key-warning").style.display    = !useKey ? "block" : "none";
+  document.getElementById("remember-row").style.display   = !useKey ? "none" : "flex";
   document.getElementById("inputLen").min = isV4 ? 8 : 4;
 
-  // special characters + length are shared by all algorithms (same keys as v3.2)
   const sz  = lsGet(info.szKey);
   const len = lsGet(info.lenKey);
   document.getElementById("inputSZ").value  = sz  !== null ? sz  : info.szDef;
   document.getElementById("inputLen").value = len !== null ? len : info.lenDef;
+  updateSettingsSummary();
 }
 
 async function BrAiN_GEN() {
@@ -395,8 +546,8 @@ async function BrAiN_GEN() {
   const szRaw    = document.getElementById("inputSZ").value;
   const lenRaw   = parseInt(document.getElementById("inputLen").value);
 
-  if (!input) { alert("[BrAiN-GEN 4.0]\nError: Input missing!"); return; }
-  if (isV4 && useKey && !key) { alert("[BrAiN-GEN 4.0]\nError: PrivateKey missing!\nSwitch it off for a shareable password."); return; }
+  if (!input) { alert(t("err_input")); return; }
+  if (isV4 && useKey && !key) { alert(t("err_key")); return; }
 
   if (useKey && key && document.getElementById("rememberKeyToggle").checked) {
     try { await saveKey(key); } catch (e) { /* storage unavailable: just don't remember */ }
@@ -406,21 +557,25 @@ async function BrAiN_GEN() {
   document.getElementById("output").style.display  = "none";
   await new Promise(r => setTimeout(r, 30)); // let the spinner paint
 
-  const esc = t => t.replace(/[<>&]/g, c => ({"<":"&lt;",">":"&gt;","&":"&amp;"}[c]));
+  const esc = x => x.replace(/[<>&]/g, c => ({"<":"&lt;",">":"&gt;","&":"&amp;"}[c]));
+  const keyRow = key ? t("o_key_used") : `<span class='warning'>${t("o_key_none")}</span>`;
   let rows;
 
   if (isV4) {
     const inputNorm = input.toLowerCase();
     const length  = Math.min(64, Math.max(8, lenRaw || 20));
     const counter = Math.min(9999, Math.max(1, parseInt(document.getElementById("inputCnt").value) || 1));
-    const r = await generate(inputNorm, key, counter, length, cleanSymbols(szRaw));
+    const symbols = cleanSymbols(szRaw);
+    const r = await generate(inputNorm, key, counter, length, symbols);
     strPw = r.pw;
     rows = `
-      <span class="label">Input</span><span class="value">${esc(inputNorm)}</span>
-      <span class="label">Length / Counter</span><span class="value">${length} / ${counter}</span>
-      <span class="label">Algorithm</span><span class="value">${VERSION_INFO.v4.label}</span>
-      <span class="label">PrivateKey</span><span class="value">${key ? "used – remember it" : "<span class='warning'>none – shareable password</span>"}</span>
-      <span class="label">Alphabet</span><span class="value">${r.alphabetSize} symbols · ~${Math.floor(r.bits)} bit</span>`;
+      <span class="label">${t("o_input")}</span><span class="value">${esc(inputNorm)}</span>
+      <span class="label">${t("o_len")}</span><span class="value">${length}</span>
+      <span class="label">${t("o_sz")}</span><span class="value">${esc(symbols) || t("o_none")}</span>
+      <span class="label">${t("o_alg")}</span><span class="value">${t("out_v4")}</span>
+      <span class="label">${t("o_key")}</span><span class="value">${keyRow}</span>
+      <span class="label">${t("o_cnt")}</span><span class="value">${counter}</span>
+      <span class="label">${t("o_alpha")}</span><span class="value">${t("o_alpha_val")(r.alphabetSize, Math.floor(r.bits))}</span>`;
   } else {
     // exact v2.x / v3.2 behaviour: input only trimmed (case kept), no clamping
     const length = lenRaw || 16;
@@ -428,21 +583,23 @@ async function BrAiN_GEN() {
     const hex = await legacyHex(v, input, key, v === "v2" && secLVL2);
     strPw = legacyFormat(hex, szRaw, length);
     rows = `
-      <span class="label">Input</span><span class="value">${esc(input)}</span>
-      <span class="label">Special Characters</span><span class="value">${esc(szRaw) || "—"}</span>
-      <span class="label">Password Length</span><span class="value">${length}</span>
-      <span class="label">Algorithm</span><span class="value">${VERSION_INFO[v].label}</span>
-      <span class="label">PrivateKey</span><span class="value">${key ? "<span class='warning'>⚠ PrivateKey used – remember it</span>" : "None"}</span>`;
+      <span class="label">${t("o_input")}</span><span class="value">${esc(input)}</span>
+      <span class="label">${t("o_len")}</span><span class="value">${length}</span>
+      <span class="label">${t("o_sz")}</span><span class="value">${esc(szRaw) || t("o_none")}</span>
+      <span class="label">${t("o_alg")}</span><span class="value"><span class='warning'>${t("out_" + v)}</span></span>
+      <span class="label">${t("o_key")}</span><span class="value">${keyRow}</span>`;
   }
 
   document.getElementById("spinner").style.display = "none";
   const out = document.getElementById("output");
   out.style.display = "block";
-  out.innerHTML = rows + `\n    <button id="copy-btn" onclick="CopyPassword()">Copy Password</button>`;
+  out.innerHTML = rows + `\n    <button id="copy-btn" onclick="CopyPassword()">${t("copy")}</button>`;
 
-  document.getElementById("form-area").style.display = "none";
+  document.querySelectorAll(".form-part").forEach(e => { e.style.display = "none"; });
+  document.getElementById("lang-switch").style.display = "none";
   const btn = document.getElementById("mainBtn");
-  btn.textContent = "↺ Reset";
+  btn.removeAttribute("data-i18n");
+  btn.textContent = t("reset");
   btn.onclick = () => { navigator.clipboard.writeText(""); location.reload(); };
 }
 
@@ -453,7 +610,7 @@ function CopyPassword() {
   btn.textContent = strPw;
   setTimeout(() => btn.textContent = old, 2000);
   const copied = strPw;
-  setTimeout(() => { navigator.clipboard.readText().then(t => { if (t === copied) navigator.clipboard.writeText(""); }).catch(()=>{}); }, 30000);
+  setTimeout(() => { navigator.clipboard.readText().then(x => { if (x === copied) navigator.clipboard.writeText(""); }).catch(()=>{}); }, 30000);
 }
 
 document.addEventListener("DOMContentLoaded", () => {
@@ -468,7 +625,11 @@ document.addEventListener("DOMContentLoaded", () => {
     keyEl.addEventListener("focus", () => { keyEl.readOnly = false; });
   }
 
+  const savedLang = lsGet("brainLang");
+  if (savedLang === "de" || savedLang === "en") lang = savedLang;
+
   restoreSettings();
+  applyI18n();
   document.getElementById("useKeyToggle").addEventListener("change", () => { applyVersion(); saveSettings(); });
   document.getElementById("selVersion").addEventListener("change",   () => { applyVersion(); saveSettings(); });
   document.getElementById("secLVL2Toggle").addEventListener("change", saveSettings);
@@ -486,11 +647,12 @@ document.addEventListener("DOMContentLoaded", () => {
       }
     } catch (e) {
       remember.checked = false;
-      setRememberStatus("⚠ Browser storage not available here – key can't be remembered.");
+      setRememberStatus(t("remember_fail"));
     }
+    placeKeyBlock(remember.checked);
   });
   loadKey().then(k => {
-    if (k) { document.getElementById("inputKey").value = k; remember.checked = true; }
+    if (k) { document.getElementById("inputKey").value = k; remember.checked = true; placeKeyBlock(false); }
   }).catch(() => {});
 
   // Only non-secret settings are stored (shared by all algorithms)
@@ -498,8 +660,10 @@ document.addEventListener("DOMContentLoaded", () => {
   document.getElementById("inputLen").addEventListener("input", e => lsSet(VERSION_INFO[currentVersion()].lenKey, e.target.value));
 
   applyVersion();
+  ["inputLen", "inputSZ", "inputCnt"].forEach(id => document.getElementById(id).addEventListener("input", updateSettingsSummary));
+  document.getElementById("secLVL2Toggle").addEventListener("change", updateSettingsSummary);
 
-  document.querySelectorAll("#form-area input").forEach(el => {
+  document.querySelectorAll(".form-part input").forEach(el => {
     el.addEventListener("keydown", e => { if (e.key === "Enter") BrAiN_GEN(); });
   });
 });
