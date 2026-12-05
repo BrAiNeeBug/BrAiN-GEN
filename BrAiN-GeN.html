@@ -28,6 +28,7 @@ h1{margin:0 0 2px;font-size:1.8em;letter-spacing:2px}
 .switch input:checked+.slider{background:#ff6a00}
 .switch input:checked+.slider:before{transform:translateX(18px)}
 #inputKey:disabled{opacity:0.35}
+#inputKey.masked{-webkit-text-security:disc;text-security:disc}
 #key-warning{display:none;width:100%;font-size:0.76em;color:#ffcc00;margin:4px 0 0;line-height:1.4em}
 #legacy-note{display:none;width:100%;background:rgba(255,60,60,0.15);border:1px solid #ff4444;border-radius:10px;padding:8px 11px;font-size:0.76em;color:#ff9999;margin-top:8px;line-height:1.5em;box-sizing:border-box}
 #legacy-note strong{color:#ff4444}
@@ -72,7 +73,7 @@ footer a:hover{color:#aaa}
         <span>Use PrivateKey <span style="color:#666">(off = shareable password)</span></span>
       </div>
       <label id="key-label">PrivateKey * <span style="color:#666;font-size:0.85em">(never saved)</span></label>
-      <input id="inputKey" placeholder="your master secret" type="password" autocomplete="off" spellcheck="false" data-lpignore="true" data-1p-ignore="true" data-bwignore="true" data-form-type="other">
+      <input id="inputKey" class="masked" placeholder="your master secret" type="text" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" data-lpignore="true" data-1p-ignore="true" data-bwignore="true" data-form-type="other">
       <div id="key-warning">⚠ No key: anyone who knows the input (and counter) can compute this password. Fine for sharing, not for private accounts.</div>
       <div class="toggle-row" id="remember-row" style="padding-top:8px">
         <label class="switch">
@@ -453,6 +454,17 @@ function CopyPassword() {
 }
 
 document.addEventListener("DOMContentLoaded", () => {
+  // The PrivateKey field is a normal text input masked by CSS, so browsers and password managers
+  // don't treat the page as a login form (no username autofill, no "save password?").
+  // Browsers without CSS masking fall back to a real password field so the key is never shown.
+  const keyEl = document.getElementById("inputKey");
+  if (!(window.CSS && CSS.supports && (CSS.supports("-webkit-text-security", "disc") || CSS.supports("text-security", "disc")))) {
+    keyEl.type = "password";
+    keyEl.classList.remove("masked");
+    keyEl.readOnly = true;                                   // blocks autofill until the user clicks in
+    keyEl.addEventListener("focus", () => { keyEl.readOnly = false; });
+  }
+
   restoreSettings();
   document.getElementById("useKeyToggle").addEventListener("change", () => { applyVersion(); saveSettings(); });
   document.getElementById("selVersion").addEventListener("change",   () => { applyVersion(); saveSettings(); });
