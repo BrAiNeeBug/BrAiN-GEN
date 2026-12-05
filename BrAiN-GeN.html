@@ -60,7 +60,7 @@ footer a:hover{color:#aaa}
   <div id="form-area" style="width:100%;display:flex;flex-direction:column;align-items:center">
     <div class="field-group">
       <label>Input (e.g. github.com) *</label>
-      <input id="inputData" placeholder="github.com" autocomplete="off" spellcheck="false">
+      <input id="inputData" name="bg_input" type="text" placeholder="github.com" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" data-lpignore="true" data-1p-ignore="true" data-bwignore="true" data-form-type="other">
     </div>
 
     <div class="field-group">
@@ -72,7 +72,7 @@ footer a:hover{color:#aaa}
         <span>Use PrivateKey <span style="color:#666">(off = shareable password)</span></span>
       </div>
       <label id="key-label">PrivateKey * <span style="color:#666;font-size:0.85em">(never saved)</span></label>
-      <input id="inputKey" placeholder="your master secret" type="password" autocomplete="off" spellcheck="false">
+      <input id="inputKey" name="bg_key" placeholder="your master secret" type="password" autocomplete="new-password" spellcheck="false" data-lpignore="true" data-1p-ignore="true" data-bwignore="true" data-form-type="other">
       <div id="key-warning">⚠ No key: anyone who knows the input (and counter) can compute this password. Fine for sharing, not for private accounts.</div>
       <div class="toggle-row" id="remember-row" style="padding-top:8px">
         <label class="switch">
@@ -87,17 +87,17 @@ footer a:hover{color:#aaa}
     <div class="row">
       <div class="field-group" id="len-group">
         <label>Password Length</label>
-        <input id="inputLen" value="20" type="number" min="8" max="64" autocomplete="off">
+        <input id="inputLen" name="bg_length" value="20" type="number" min="8" max="64" autocomplete="off" data-lpignore="true" data-1p-ignore="true" data-bwignore="true" data-form-type="other">
       </div>
       <div class="field-group" id="cnt-group">
         <label>Counter <span style="color:#666;font-size:0.85em">(rotate)</span></label>
-        <input id="inputCnt" value="1" type="number" min="1" max="9999" autocomplete="off">
+        <input id="inputCnt" name="bg_counter" value="1" type="number" min="1" max="9999" autocomplete="off" data-lpignore="true" data-1p-ignore="true" data-bwignore="true" data-form-type="other">
       </div>
     </div>
 
     <div class="field-group">
       <label>Special Characters <span style="color:#666;font-size:0.85em" id="sz-hint">(empty = letters + digits only)</span></label>
-      <input id="inputSZ" value="!@#$%&*-_+=" autocomplete="off" spellcheck="false">
+      <input id="inputSZ" name="bg_symbols" value="!@#$%&*-_+=" autocomplete="off" spellcheck="false" data-lpignore="true" data-1p-ignore="true" data-bwignore="true" data-form-type="other">
     </div>
 
     <div class="field-group" id="secLVL2-field">
