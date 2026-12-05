@@ -24,14 +24,14 @@ You never store passwords. You type a short *Input* of your own choice (e.g. `my
 | **What is the password for?** (Input) | Whatever you like, e.g. `myWifiRouter`. It is your own name for the account or device, it does not have to be a web address. v4 trims it and ignores upper/lower case: `MyWifiRouter` = `mywifirouter`. |
 | **PrivateKey** | Your master secret. Required in v4 by default, optional in the legacy algorithms. |
 | **Use PrivateKey** (v4) | Switch. Off = *shareable password* (see below). |
-| **Password Length** | v4: 8–64 characters. Legacy: same behaviour as in the old versions. |
+| **Password Length** | Default `16` in all algorithms. v4: 8–64 characters. Legacy: same behaviour as in the old versions. |
 | **Counter** (v4) | Need a new password for the same site? Raise the counter instead of changing your key. Part of the Settings panel. |
-| **Special Characters** | v4: pool of symbols that may appear (empty = letters + digits only). Legacy: placed around the hash like in the old versions (default `1!`). |
+| **Special Characters** | Default `1!` in all algorithms. v4: pool of symbols that may appear (digits are ignored because digits are always used, so `1!` means `!`; empty = letters + digits only). Legacy: placed around the hash like in the old versions. |
 | **SecLVL2** (v2.x only) | Hash the PrivateKey before use (old v2.x option). |
 | **Algorithm** | v4 (default), v3.2 (legacy), v2.x (legacy). |
 
 The interface is available in **English and German** (EN | DE, top right). The choice is remembered.
-The status on the Settings bar is **red** while everything is still on the defaults and **green** once something was customized. It only shows whether the settings were changed, it does not rate their strength.
+Length and special characters are shared by all algorithms, so switching the algorithm never changes them. The Settings bar shows a lock (🔒) when a PrivateKey is active and a red ✖ when there is none (switch off or empty). Its colored dot is **red** while everything is still on the defaults and **green** once something was customized. It only shows whether the settings were changed, it does not rate their strength.
 
 Input, PrivateKey and Algorithm are always visible. Length, special characters, Counter (v4) and SecLVL2 (v2.x) sit in a collapsible **Settings** panel that shows their current values in one line.
 

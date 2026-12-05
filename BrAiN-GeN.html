@@ -47,7 +47,9 @@ details#settings[open] summary::after{transform:rotate(90deg)}
 #settings-sum::before{content:"● ";font-size:0.8em}
 #settings-sum.status-default{color:#ff5c5c}
 #settings-sum.status-custom{color:#4cd37b}
-#settings-sum{margin-left:auto;color:#fff;font-weight:bold;font-size:0.95em;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:62%}
+#key-state{margin-left:auto;font-size:0.95em;cursor:help}
+#key-state.none{color:#ff5c5c;font-weight:bold}
+#settings-sum{color:#fff;font-weight:bold;font-size:0.95em;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:62%}
 .settings-body{padding-top:12px}
 .settings-body .field-group{width:100%}
 .settings-body #key-block{border-bottom:1px solid #2e2e46;padding-bottom:6px;margin-bottom:14px}
@@ -124,17 +126,17 @@ footer a:hover{color:#aaa}
     </div>
 
     <details id="settings" class="field-group">
-      <summary><span data-i18n="settings"></span><span id="settings-sum"></span></summary>
+      <summary><span data-i18n="settings"></span><span id="key-state"></span><span id="settings-sum"></span></summary>
       <div class="settings-body">
         <div id="key-slot-settings" style="width:100%"></div>
         <div class="field-group">
           <label data-i18n="length"></label>
-          <input id="inputLen" value="20" type="number" min="4" max="64" autocomplete="off" data-lpignore="true" data-1p-ignore="true" data-bwignore="true" data-form-type="other">
+          <input id="inputLen" value="16" type="number" min="4" max="64" autocomplete="off" data-lpignore="true" data-1p-ignore="true" data-bwignore="true" data-form-type="other">
         </div>
 
         <div class="field-group">
           <label data-i18n="sz"></label>
-          <input id="inputSZ" value="!@#$%&*-_+=" autocomplete="off" spellcheck="false" data-lpignore="true" data-1p-ignore="true" data-bwignore="true" data-form-type="other">
+          <input id="inputSZ" value="1!" autocomplete="off" spellcheck="false" data-lpignore="true" data-1p-ignore="true" data-bwignore="true" data-form-type="other">
         </div>
 
         <div class="field-group" id="cnt-group">
@@ -357,6 +359,8 @@ const I18N = {
     length: "Password Length",
     sz: 'Special Characters <span style="color:#666;font-size:0.85em">(empty = none)</span>',
     settings: "Settings",
+    ks_ok: "PrivateKey active",
+    ks_none: "No PrivateKey – shareable password",
     st_default: "Default settings – nothing customized",
     st_custom: "Customized settings",
     alg: "Algorithm",
@@ -395,6 +399,8 @@ const I18N = {
     length: "Passwortlänge",
     sz: 'Sonderzeichen <span style="color:#666;font-size:0.85em">(leer = keine)</span>',
     settings: "Einstellungen",
+    ks_ok: "PrivateKey aktiv",
+    ks_none: "Kein PrivateKey – teilbares Passwort",
     st_default: "Standard-Einstellungen – nichts angepasst",
     st_custom: "Angepasste Einstellungen",
     alg: "Algorithmus",
@@ -440,12 +446,10 @@ function setLang(l) {
   applyI18n();
 }
 
-// storage keys + defaults (special chars and length are shared by all algorithms, same keys as v3.2)
-const VERSION_INFO = {
-  v4: { szKey: "brainSZ", lenKey: "brainLen", szDef: "!@#$%&*-_+=", lenDef: "20" },
-  v3: { szKey: "brainSZ", lenKey: "brainLen", szDef: "1!", lenDef: "16" },
-  v2: { szKey: "brainSZ", lenKey: "brainLen", szDef: "1!", lenDef: "16" }
-};
+// One set of settings for all algorithms (same storage keys and defaults as v3.2)
+const DEFAULTS = { sz: "1!", len: "16" };
+const SZ_KEY = "brainSZ", LEN_KEY = "brainLen";
+const VERSIONS = ["v4", "v3", "v2"];
 
 function currentVersion() { return document.getElementById("selVersion").value; }
 
@@ -464,7 +468,7 @@ function restoreSettings() {
   try {
     const s = JSON.parse(lsGet("brainGenSettings") || "null");
     if (!s) return;
-    if (VERSION_INFO[s.v]) document.getElementById("selVersion").value = s.v;
+    if (VERSIONS.includes(s.v)) document.getElementById("selVersion").value = s.v;
     document.getElementById("useKeyToggle").checked   = s.useKey !== false;
     document.getElementById("secLVL2Toggle").checked  = !!s.l2;
   } catch (e) {}
@@ -495,19 +499,20 @@ function updateSettingsSummary() {
     document.getElementById("inputSZ").value || "–"
   ];
   if (v === "v4") parts.push("#" + (document.getElementById("inputCnt").value || "1"));
-  // key controls live inside the panel -> show the key state on the closed bar
-  if (document.getElementById("key-block").parentElement.id === "key-slot-settings") {
-    parts.unshift(document.getElementById("useKeyToggle").checked ? "🔑" : "🔓");
-  }
+  // key state on the bar: lock = key switched on and a key is present, red X = no key
+  const keyOk = document.getElementById("useKeyToggle").checked && document.getElementById("inputKey").value !== "";
+  const ks = document.getElementById("key-state");
+  ks.textContent = keyOk ? "🔒" : "✖";
+  ks.className = keyOk ? "ok" : "none";
+  ks.title = t(keyOk ? "ks_ok" : "ks_none");
   if (v === "v2" && document.getElementById("secLVL2Toggle").checked) parts.push("SecLVL2");
   const sum = document.getElementById("settings-sum");
   sum.textContent = parts.join(" · ");
 
-  // red = still on the defaults of this algorithm, green = something was customized
-  const info = VERSION_INFO[v];
+  // red = still on the defaults, green = something was customized
   const isDefault =
-    document.getElementById("inputLen").value === info.lenDef &&
-    document.getElementById("inputSZ").value  === info.szDef &&
+    document.getElementById("inputLen").value === DEFAULTS.len &&
+    document.getElementById("inputSZ").value  === DEFAULTS.sz &&
     (v !== "v4" || (document.getElementById("inputCnt").value || "1") === "1") &&
     !(v === "v2" && document.getElementById("secLVL2Toggle").checked);
   sum.className = isDefault ? "status-default" : "status-custom";
@@ -517,7 +522,6 @@ function updateSettingsSummary() {
 // Everything looks the same in all algorithms; only the options below the algorithm select differ
 function applyVersion() {
   const v = currentVersion();
-  const info = VERSION_INFO[v];
   const isV4 = v === "v4";
   const useKey = document.getElementById("useKeyToggle").checked;
 
@@ -530,10 +534,10 @@ function applyVersion() {
   document.getElementById("remember-row").style.display   = !useKey ? "none" : "flex";
   document.getElementById("inputLen").min = isV4 ? 8 : 4;
 
-  const sz  = lsGet(info.szKey);
-  const len = lsGet(info.lenKey);
-  document.getElementById("inputSZ").value  = sz  !== null ? sz  : info.szDef;
-  document.getElementById("inputLen").value = len !== null ? len : info.lenDef;
+  const sz  = lsGet(SZ_KEY);
+  const len = lsGet(LEN_KEY);
+  document.getElementById("inputSZ").value  = sz  !== null ? sz  : DEFAULTS.sz;
+  document.getElementById("inputLen").value = len !== null ? len : DEFAULTS.len;
   updateSettingsSummary();
 }
 
@@ -656,11 +660,11 @@ document.addEventListener("DOMContentLoaded", () => {
   }).catch(() => {});
 
   // Only non-secret settings are stored (shared by all algorithms)
-  document.getElementById("inputSZ").addEventListener("input",  e => lsSet(VERSION_INFO[currentVersion()].szKey,  e.target.value));
-  document.getElementById("inputLen").addEventListener("input", e => lsSet(VERSION_INFO[currentVersion()].lenKey, e.target.value));
+  document.getElementById("inputSZ").addEventListener("input",  e => lsSet(SZ_KEY,  e.target.value));
+  document.getElementById("inputLen").addEventListener("input", e => lsSet(LEN_KEY, e.target.value));
 
   applyVersion();
-  ["inputLen", "inputSZ", "inputCnt"].forEach(id => document.getElementById(id).addEventListener("input", updateSettingsSummary));
+  ["inputLen", "inputSZ", "inputCnt", "inputKey"].forEach(id => document.getElementById(id).addEventListener("input", updateSettingsSummary));
   document.getElementById("secLVL2Toggle").addEventListener("change", updateSettingsSummary);
 
   document.querySelectorAll(".form-part input").forEach(el => {
