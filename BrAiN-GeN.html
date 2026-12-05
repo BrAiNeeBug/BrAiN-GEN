@@ -72,7 +72,7 @@ footer a:hover{color:#aaa}
         </label>
         <span>Use PrivateKey <span style="color:#666">(off = shareable password)</span></span>
       </div>
-      <label id="key-label">PrivateKey * <span style="color:#666;font-size:0.85em">(never saved)</span></label>
+      <label id="key-label">PrivateKey *</label>
       <input id="inputKey" class="masked" placeholder="your master secret" type="text" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" data-lpignore="true" data-1p-ignore="true" data-bwignore="true" data-form-type="other">
       <div id="key-warning">⚠ No key: anyone who knows the input (and counter) can compute this password. Fine for sharing, not for private accounts.</div>
       <div class="toggle-row" id="remember-row" style="padding-top:8px">
@@ -360,7 +360,7 @@ function applyVersion() {
   const isV4 = v === "v4";
   const useKey = document.getElementById("useKeyToggle").checked;
 
-  document.getElementById("key-toggle-row").style.display = isV4 ? "flex" : "none";
+  document.getElementById("key-toggle-row").style.display = "flex";
   document.getElementById("cnt-group").style.display      = isV4 ? "block" : "none";
   document.getElementById("len-group").className          = "field-group" + (isV4 ? "" : " full");
   document.getElementById("secLVL2-field").style.display  = v === "v2" ? "block" : "none";
@@ -368,12 +368,15 @@ function applyVersion() {
   document.getElementById("footer-hash").textContent      = info.footer;
   document.getElementById("sz-hint").textContent          = isV4 ? "(empty = letters + digits only)" : "(old format: split around the hash)";
   document.getElementById("key-label").innerHTML = isV4
-    ? 'PrivateKey * <span style="color:#666;font-size:0.85em">(never saved)</span>'
-    : 'PrivateKey <span style="color:#666;font-size:0.85em">(optional · never saved)</span>';
+    ? 'PrivateKey *'
+    : 'PrivateKey <span style="color:#666;font-size:0.85em">(optional)</span>';
   document.getElementById("inputKey").placeholder = isV4 ? "your master secret" : "(optional)";
-  document.getElementById("inputKey").disabled    = isV4 && !useKey;
-  document.getElementById("key-warning").style.display = (isV4 && !useKey) ? "block" : "none";
-  document.getElementById("remember-row").style.display = (isV4 && !useKey) ? "none" : "flex";
+  document.getElementById("inputKey").disabled    = !useKey;
+  document.getElementById("key-warning").textContent = isV4
+    ? "⚠ No key: anyone who knows the input (and counter) can compute this password. Fine for sharing, not for private accounts."
+    : "⚠ No key: anyone who knows the input can compute this password. Fine for sharing, not for private accounts.";
+  document.getElementById("key-warning").style.display = !useKey ? "block" : "none";
+  document.getElementById("remember-row").style.display = !useKey ? "none" : "flex";
   document.getElementById("inputLen").min = isV4 ? 8 : 4;
 
   // special characters + length are shared by all algorithms (same keys as v3.2)
@@ -387,7 +390,7 @@ async function BrAiN_GEN() {
   const v        = currentVersion();
   const isV4     = v === "v4";
   const input    = document.getElementById("inputData").value.trim();
-  const useKey   = !isV4 || document.getElementById("useKeyToggle").checked;
+  const useKey   = document.getElementById("useKeyToggle").checked;
   const key      = useKey ? document.getElementById("inputKey").value : "";
   const szRaw    = document.getElementById("inputSZ").value;
   const lenRaw   = parseInt(document.getElementById("inputLen").value);
