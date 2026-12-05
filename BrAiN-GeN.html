@@ -60,7 +60,7 @@ footer a:hover{color:#aaa}
   <div id="form-area" style="width:100%;display:flex;flex-direction:column;align-items:center">
     <div class="field-group">
       <label>Input (e.g. github.com) *</label>
-      <input id="inputData" name="bg_input" type="text" placeholder="github.com" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" data-lpignore="true" data-1p-ignore="true" data-bwignore="true" data-form-type="other">
+      <input id="inputData" placeholder="github.com" autocomplete="off" spellcheck="false" data-lpignore="true" data-1p-ignore="true" data-bwignore="true" data-form-type="other">
     </div>
 
     <div class="field-group">
@@ -72,7 +72,7 @@ footer a:hover{color:#aaa}
         <span>Use PrivateKey <span style="color:#666">(off = shareable password)</span></span>
       </div>
       <label id="key-label">PrivateKey * <span style="color:#666;font-size:0.85em">(never saved)</span></label>
-      <input id="inputKey" name="bg_key" placeholder="your master secret" type="password" autocomplete="new-password" spellcheck="false" data-lpignore="true" data-1p-ignore="true" data-bwignore="true" data-form-type="other">
+      <input id="inputKey" placeholder="your master secret" type="password" autocomplete="off" spellcheck="false" data-lpignore="true" data-1p-ignore="true" data-bwignore="true" data-form-type="other">
       <div id="key-warning">⚠ No key: anyone who knows the input (and counter) can compute this password. Fine for sharing, not for private accounts.</div>
       <div class="toggle-row" id="remember-row" style="padding-top:8px">
         <label class="switch">
@@ -87,17 +87,17 @@ footer a:hover{color:#aaa}
     <div class="row">
       <div class="field-group" id="len-group">
         <label>Password Length</label>
-        <input id="inputLen" name="bg_length" value="20" type="number" min="8" max="64" autocomplete="off" data-lpignore="true" data-1p-ignore="true" data-bwignore="true" data-form-type="other">
+        <input id="inputLen" value="20" type="number" min="8" max="64" autocomplete="off" data-lpignore="true" data-1p-ignore="true" data-bwignore="true" data-form-type="other">
       </div>
       <div class="field-group" id="cnt-group">
         <label>Counter <span style="color:#666;font-size:0.85em">(rotate)</span></label>
-        <input id="inputCnt" name="bg_counter" value="1" type="number" min="1" max="9999" autocomplete="off" data-lpignore="true" data-1p-ignore="true" data-bwignore="true" data-form-type="other">
+        <input id="inputCnt" value="1" type="number" min="1" max="9999" autocomplete="off" data-lpignore="true" data-1p-ignore="true" data-bwignore="true" data-form-type="other">
       </div>
     </div>
 
     <div class="field-group">
       <label>Special Characters <span style="color:#666;font-size:0.85em" id="sz-hint">(empty = letters + digits only)</span></label>
-      <input id="inputSZ" name="bg_symbols" value="!@#$%&*-_+=" autocomplete="off" spellcheck="false" data-lpignore="true" data-1p-ignore="true" data-bwignore="true" data-form-type="other">
+      <input id="inputSZ" value="!@#$%&*-_+=" autocomplete="off" spellcheck="false" data-lpignore="true" data-1p-ignore="true" data-bwignore="true" data-form-type="other">
     </div>
 
     <div class="field-group" id="secLVL2-field">
@@ -317,7 +317,7 @@ let strPw = "";
 
 const VERSION_INFO = {
   v4: { label: "v4.0 · PBKDF2-SHA256 (600k)", footer: "PBKDF2-SHA256 · 600.000 Iterations · HMAC-SHA256 expand",
-        szKey: "brain4SZ", lenKey: "brain4Len", szDef: "!@#$%&*-_+=", lenDef: "20" },
+        szKey: "brainSZ", lenKey: "brainLen", szDef: "!@#$%&*-_+=", lenDef: "20" },
   v3: { label: "<span class='warning'>⚠ v3.2 · PBKDF2-SHA256 (310k) legacy</span>", footer: "Legacy v3.2: PBKDF2-SHA256 · 310.000 Iterations",
         szKey: "brainSZ", lenKey: "brainLen", szDef: "1!", lenDef: "16" },
   v2: { label: "<span class='warning'>⚠ v2.x · MD5 → SHA-256 → MD5 legacy</span>", footer: "Legacy v2.x: MD5 → SHA-256 → MD5",
@@ -375,7 +375,7 @@ function applyVersion() {
   document.getElementById("remember-row").style.display = (isV4 && !useKey) ? "none" : "flex";
   document.getElementById("inputLen").min = isV4 ? 8 : 4;
 
-  // per-family saved settings (v4 has its own, legacy versions use the old keys)
+  // special characters + length are shared by all algorithms (same keys as v3.2)
   const sz  = lsGet(info.szKey);
   const len = lsGet(info.lenKey);
   document.getElementById("inputSZ").value  = sz  !== null ? sz  : info.szDef;
@@ -478,7 +478,7 @@ document.addEventListener("DOMContentLoaded", () => {
     if (k) { document.getElementById("inputKey").value = k; remember.checked = true; }
   }).catch(() => {});
 
-  // Only non-secret settings are stored (per algorithm family)
+  // Only non-secret settings are stored (shared by all algorithms)
   document.getElementById("inputSZ").addEventListener("input",  e => lsSet(VERSION_INFO[currentVersion()].szKey,  e.target.value));
   document.getElementById("inputLen").addEventListener("input", e => lsSet(VERSION_INFO[currentVersion()].lenKey, e.target.value));
 
